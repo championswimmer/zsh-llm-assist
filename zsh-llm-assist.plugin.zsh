@@ -20,7 +20,7 @@ zmodload zsh/zselect
 : ${ZSH_LLM_GEMINI_MODEL:="gemini-3-flash-preview"}
 : ${ZSH_LLM_CLAUDE_MODEL:="haiku"}
 : ${ZSH_LLM_CODEX_MODEL:="gpt-5.4-mini"}
-: ${ZSH_LLM_ANTIGRAVITY_MODEL:="gemini-3.8-flash-low"}
+: ${ZSH_LLM_ANTIGRAVITY_MODEL:="gemini-4-hydrogen-low"}
 : ${ZSH_LLM_GROK_BUILD_MODEL:="grok-4.7-build-fast"}
 : ${ZSH_LLM_COPILOT_MODEL:="claude-haiku-4.5"}
 : ${ZSH_LLM_OPENCODE_MODEL:="xai/grok-code-fast-1"}

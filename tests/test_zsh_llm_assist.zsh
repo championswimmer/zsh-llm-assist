@@ -139,7 +139,7 @@ assert_provider_flags() {
             assert_contains "$args_joined" "--dangerously-bypass-hook-trust" "Codex command should bypass hook trust"
             ;;
         antigravity)
-            assert_contains "$args_joined" "--model ${TARGET_MODEL:-gemini-3.8-flash-low}" "Antigravity command should set the configured model"
+            assert_contains "$args_joined" "--model ${TARGET_MODEL:-gemini-4-hydrogen-low}" "Antigravity command should set the configured model"
             assert_contains "$args_joined" "--print --output-format text --dangerously-skip-permissions" "Antigravity command should run headless without permission prompts"
             ;;
         grok-build)

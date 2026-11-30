@@ -45,7 +45,7 @@ These defaults are intentionally biased toward the fastest tiers for each provid
 
 - `ZSH_LLM_BENCH_CLAUDE_MODEL=haiku`
 - `ZSH_LLM_BENCH_CODEX_MODEL=gpt-5.6-luna`
-- `ZSH_LLM_BENCH_ANTIGRAVITY_MODEL=gemini-3.8-flash-low`
+- `ZSH_LLM_BENCH_ANTIGRAVITY_MODEL=gemini-4-hydrogen-low`
 - `ZSH_LLM_BENCH_GROK_BUILD_MODEL=grok-4.7-build-fast`
 
 ## Notes

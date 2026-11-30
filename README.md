@@ -100,7 +100,7 @@ Override the default models for specific tools:
 export ZSH_LLM_GEMINI_MODEL="gemini-1.5-pro"
 export ZSH_LLM_CLAUDE_MODEL="haiku"
 export ZSH_LLM_CODEX_MODEL="gpt-5.4-mini"
-export ZSH_LLM_ANTIGRAVITY_MODEL="gemini-3.8-flash-low"
+export ZSH_LLM_ANTIGRAVITY_MODEL="gemini-4-hydrogen-low"
 export ZSH_LLM_GROK_BUILD_MODEL="grok-4.7-build-fast"
 export ZSH_LLM_OPENCODE_MODEL="xai/grok-code-fast-1"
 export ZSH_LLM_PI_MODEL="anthropic/claude-haiku-4-5" # empty = pi's default model
@@ -138,7 +138,7 @@ _Last benchmark run: 2026-09-27T16:26:28+00:00_
 |---|---|---|---|---|---|---|---|---|
 | Claude CLI | haiku | 2.1.280 (Claude Code) | 10/10 | 32.875 | 34.161 | 67.036 | 6.704 | ok |
 | Codex CLI | gpt-5.6-luna | codex-cli 0.157.1 | 10/10 | 35.530 | 35.483 | 71.013 | 7.101 | ok |
-| Antigravity CLI | gemini-3.8-flash-low | 1.2.12 | 10/10 | 32.626 | 42.389 | 75.015 | 7.502 | ok |
+| Antigravity CLI | gemini-4-hydrogen-low | 1.2.12 | 10/10 | 32.626 | 42.389 | 75.015 | 7.502 | ok |
 | Grok Build CLI | grok-4.7-build-fast | grok 1.0.4 (d846eb93d94d) [stable] | 10/10 | 67.490 | 32.912 | 100.402 | 10.040 | ok |
 
 Sequential suite wall-clock total across all compared CLIs: 313.466s.

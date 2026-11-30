@@ -86,7 +86,7 @@ PROVIDERS: dict[str, Provider] = {
         key="antigravity",
         label="Antigravity CLI",
         binary="agy",
-        model=_env_model("ZSH_LLM_BENCH_ANTIGRAVITY_MODEL", "gemini-3.8-flash-low"),
+        model=_env_model("ZSH_LLM_BENCH_ANTIGRAVITY_MODEL", "gemini-4-hydrogen-low"),
         version_cmd=["agy", "--version"],
         build_command=lambda prompt, model: [
             "agy",
