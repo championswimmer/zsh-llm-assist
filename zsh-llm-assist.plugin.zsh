@@ -27,7 +27,7 @@ zmodload zsh/zselect
 # pi: empty = use pi's own default model (accepts "provider/id" and "id:thinking")
 : ${ZSH_LLM_PI_MODEL=}
 
-# Note: reasoning effort / thinking is fixed to "low" for claude, codex and pi
+# Note: reasoning effort / thinking is fixed to "low" for claude, codex, agy and pi
 # (hardcoded below) to keep responses fast and cheap.
 
 # ------------------------------------------------------------------------------
@@ -114,15 +114,15 @@ _llm_call_provider() {
             ;;
         claude)
             model="$ZSH_LLM_CLAUDE_MODEL"
-            cmd_args+=("--model" "$model" "--effort" "low" "--print" "--output-format" "text" "--dangerously-skip-permissions" "$prompt")
+            cmd_args+=("--model" "$model" "--effort" "low" "--safe-mode" "--no-session-persistence" "--tools" "" "--print" "--output-format" "text" "--dangerously-skip-permissions" "$prompt")
             ;;
         codex)
             model="$ZSH_LLM_CODEX_MODEL"
-            cmd_args+=("exec" "-m" "$model" "-c" "model_reasoning_effort=\"low\"" "--dangerously-bypass-approvals-and-sandbox" "--dangerously-bypass-hook-trust" "$prompt")
+            cmd_args+=("exec" "-m" "$model" "-c" "model_reasoning_effort=\"low\"" "--ephemeral" "--skip-git-repo-check" "--ignore-user-config" "--dangerously-bypass-approvals-and-sandbox" "--dangerously-bypass-hook-trust" "$prompt")
             ;;
         antigravity)
             model="$ZSH_LLM_ANTIGRAVITY_MODEL"
-            cmd_args+=("--model" "$model" "--output-format" "text" "--dangerously-skip-permissions" "--print=$prompt")
+            cmd_args+=("--model" "$model" "--effort" "low" "--disable-slash-commands" "--output-format" "text" "--dangerously-skip-permissions" "--print=$prompt")
             ;;
         grok-build)
             model="$ZSH_LLM_GROK_BUILD_MODEL"
@@ -151,9 +151,9 @@ _llm_call_provider() {
         echo "[DEBUG] Model: $model" >&2
         echo "[DEBUG] Prompt: $prompt" >&2
         echo "[DEBUG] Command: ${cmd_args[*]}" >&2
-        "${cmd_args[@]}"
+        "${cmd_args[@]}" < /dev/null
     else
-        "${cmd_args[@]}" 2>/dev/null
+        "${cmd_args[@]}" < /dev/null 2>/dev/null
     fi
 }
 

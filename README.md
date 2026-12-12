@@ -108,7 +108,7 @@ export ZSH_LLM_PI_MODEL="anthropic/claude-haiku-4-5" # empty = pi's default mode
 
 ### Reasoning Effort
 Reasoning effort / thinking is fixed to **low** (not configurable) for speed and cost:
-`claude --effort low`, `codex -c model_reasoning_effort="low"`, `pi --thinking low`.
+`claude --effort low`, `codex -c model_reasoning_effort="low"`, `agy --effort low`, `pi --thinking low`.
 
 ### Debug Mode
 If things aren't working, enable debug mode to see the exact command being executed and any error messages.

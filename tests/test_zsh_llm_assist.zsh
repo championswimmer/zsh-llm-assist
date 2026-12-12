@@ -131,17 +131,25 @@ assert_provider_flags() {
         claude)
             assert_contains "$args_joined" "--model ${TARGET_MODEL:-claude-haiku-5-5}" "Claude command should set the configured model"
             assert_contains "$args_joined" "--effort low" "Claude command should use low reasoning effort"
+            assert_contains "$args_joined" "--safe-mode" "Claude command should skip plugins/hooks/CLAUDE.md"
+            assert_contains "$args_joined" "--no-session-persistence" "Claude command should not persist sessions"
+            assert_contains "$args_joined" "--tools" "Claude command should disable tools"
             assert_contains "$args_joined" "--print" "Claude command should use print mode"
             assert_contains "$args_joined" "--dangerously-skip-permissions" "Claude command should bypass permission prompts"
             ;;
         codex)
             assert_contains "$args_joined" "exec -m ${TARGET_MODEL:-gpt-6-luna}" "Codex command should use exec with the configured model"
             assert_contains "$args_joined" 'model_reasoning_effort="low"' "Codex command should use low reasoning effort"
+            assert_contains "$args_joined" "--ephemeral" "Codex command should run ephemerally"
+            assert_contains "$args_joined" "--skip-git-repo-check" "Codex command should work outside git repos"
+            assert_contains "$args_joined" "--ignore-user-config" "Codex command should ignore user config"
             assert_contains "$args_joined" "--dangerously-bypass-approvals-and-sandbox" "Codex command should bypass approvals and sandbox"
             assert_contains "$args_joined" "--dangerously-bypass-hook-trust" "Codex command should bypass hook trust"
             ;;
         antigravity)
             assert_contains "$args_joined" "--model ${TARGET_MODEL:-gemini-4-hydrogen-low}" "Antigravity command should set the configured model"
+            assert_contains "$args_joined" "--effort low" "Antigravity command should use low reasoning effort"
+            assert_contains "$args_joined" "--disable-slash-commands" "Antigravity command should disable slash commands and skill expansion"
             assert_contains "$args_joined" "--output-format text --dangerously-skip-permissions --print=" "Antigravity command should run headless without permission prompts"
             ;;
         grok-build)
