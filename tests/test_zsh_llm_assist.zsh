@@ -129,18 +129,20 @@ assert_provider_flags() {
 
     case "$ZSH_LLM_CLI_TOOL" in
         claude)
-            assert_contains "$args_joined" "--model ${TARGET_MODEL:-haiku}" "Claude command should set the configured model"
+            assert_contains "$args_joined" "--model ${TARGET_MODEL:-claude-haiku-5-5}" "Claude command should set the configured model"
+            assert_contains "$args_joined" "--effort low" "Claude command should use low reasoning effort"
             assert_contains "$args_joined" "--print" "Claude command should use print mode"
             assert_contains "$args_joined" "--dangerously-skip-permissions" "Claude command should bypass permission prompts"
             ;;
         codex)
-            assert_contains "$args_joined" "exec -m ${TARGET_MODEL:-gpt-5.4-mini}" "Codex command should use exec with the configured model"
+            assert_contains "$args_joined" "exec -m ${TARGET_MODEL:-gpt-6-luna}" "Codex command should use exec with the configured model"
+            assert_contains "$args_joined" 'model_reasoning_effort="low"' "Codex command should use low reasoning effort"
             assert_contains "$args_joined" "--dangerously-bypass-approvals-and-sandbox" "Codex command should bypass approvals and sandbox"
             assert_contains "$args_joined" "--dangerously-bypass-hook-trust" "Codex command should bypass hook trust"
             ;;
         antigravity)
             assert_contains "$args_joined" "--model ${TARGET_MODEL:-gemini-4-hydrogen-low}" "Antigravity command should set the configured model"
-            assert_contains "$args_joined" "--print --output-format text --dangerously-skip-permissions" "Antigravity command should run headless without permission prompts"
+            assert_contains "$args_joined" "--output-format text --dangerously-skip-permissions --print=" "Antigravity command should run headless without permission prompts"
             ;;
         grok-build)
             assert_contains "$args_joined" "-p" "Grok Build command should use single-turn mode"

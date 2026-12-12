@@ -98,8 +98,8 @@ Override the default models for specific tools:
 
 ```zsh
 export ZSH_LLM_GEMINI_MODEL="gemini-1.5-pro"
-export ZSH_LLM_CLAUDE_MODEL="haiku"
-export ZSH_LLM_CODEX_MODEL="gpt-5.4-mini"
+export ZSH_LLM_CLAUDE_MODEL="claude-haiku-5-5"
+export ZSH_LLM_CODEX_MODEL="gpt-6-luna"
 export ZSH_LLM_ANTIGRAVITY_MODEL="gemini-4-hydrogen-low"
 export ZSH_LLM_GROK_BUILD_MODEL="grok-4.7-build-fast"
 export ZSH_LLM_OPENCODE_MODEL="xai/grok-code-fast-1"

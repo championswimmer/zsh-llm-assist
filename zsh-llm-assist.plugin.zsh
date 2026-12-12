@@ -18,8 +18,8 @@ zmodload zsh/zselect
 # 4. Default Models (User Configurable)
 # You can override these in your .zshrc
 : ${ZSH_LLM_GEMINI_MODEL:="gemini-3-flash-preview"}
-: ${ZSH_LLM_CLAUDE_MODEL:="haiku"}
-: ${ZSH_LLM_CODEX_MODEL:="gpt-5.4-mini"}
+: ${ZSH_LLM_CLAUDE_MODEL:="claude-haiku-5-5"}
+: ${ZSH_LLM_CODEX_MODEL:="gpt-6-luna"}
 : ${ZSH_LLM_ANTIGRAVITY_MODEL:="gemini-4-hydrogen-low"}
 : ${ZSH_LLM_GROK_BUILD_MODEL:="grok-4.7-build-fast"}
 : ${ZSH_LLM_COPILOT_MODEL:="claude-haiku-4.5"}
@@ -122,7 +122,7 @@ _llm_call_provider() {
             ;;
         antigravity)
             model="$ZSH_LLM_ANTIGRAVITY_MODEL"
-            cmd_args+=("--model" "$model" "--print" "--output-format" "text" "--dangerously-skip-permissions" "$prompt")
+            cmd_args+=("--model" "$model" "--output-format" "text" "--dangerously-skip-permissions" "--print=$prompt")
             ;;
         grok-build)
             model="$ZSH_LLM_GROK_BUILD_MODEL"

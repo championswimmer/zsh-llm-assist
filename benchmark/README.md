@@ -43,8 +43,8 @@ Each provider receives all 10 prompts, one after another, and the script records
 
 These defaults are intentionally biased toward the fastest tiers for each provider and can be overridden with environment variables.
 
-- `ZSH_LLM_BENCH_CLAUDE_MODEL=haiku`
-- `ZSH_LLM_BENCH_CODEX_MODEL=gpt-5.6-luna`
+- `ZSH_LLM_BENCH_CLAUDE_MODEL=claude-haiku-5-5`
+- `ZSH_LLM_BENCH_CODEX_MODEL=gpt-6-luna`
 - `ZSH_LLM_BENCH_ANTIGRAVITY_MODEL=gemini-4-hydrogen-low`
 - `ZSH_LLM_BENCH_GROK_BUILD_MODEL=grok-4.7-build-fast`
 
